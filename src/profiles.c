@@ -13,7 +13,7 @@ static const MapProfile profiles[] = {
 	/* Super Metroid (docs/games/super-metroid.md): Start opens the pause
 	 * screen's map after a fade */
 	{
-		.codes = { "D63ED5F8" }, /* Japan and USA (one ROM) */
+		.codes = { "D63ED5F8", "84D1428A" }, /* Japan and USA; aGuGu Simplified Chinese v1.0 translation */
 		.title = "Super Metroid",
 		/* SM-8: the map drawn from the cartridge and the RAM. The
 		 * capture settings below (crop, probes, touch, paint...) are

@@ -2,9 +2,9 @@
 
 | | |
 |---|---|
-| Releases | Japan and USA (one ROM) |
-| Dumps | `D63ED5F8` "Super Metroid (Japan, USA) (En,Ja)" (tested) |
-| Profile | `src/profiles.c`: the `D63ED5F8` entry |
+| Releases | Japan and USA (one ROM); aGuGu Simplified Chinese v1.0 translation |
+| Dumps | `D63ED5F8` "Super Metroid (Japan, USA) (En,Ja)" (tested); `84D1428A` "超级银河战士(简)(v1.0)(aGuGu)(32Mb)" (translation, untested) |
+| Profile | `src/profiles.c`: the `D63ED5F8` / `F792C485` entry |
 | Tests | by hand for now: the harness with the states in the owner's test data (Crateria, at the ship and paused) |
 | Status | in progress (M2) |
 
