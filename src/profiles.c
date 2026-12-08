@@ -89,7 +89,7 @@ static const MapProfile profiles[] = {
 	 * screen and the world map made by RetroDS (src/alttp.c), X switching
 	 * between them */
 	{
-		.codes = { "777AAC2F" }, /* USA */
+		.codes = { "777AAC2F", "C1D16A61" }, /* USA; a Simplified Chinese MSU-1 translation (Dark_Link+hlken, untested) */
 		.title = "The Legend of Zelda: A Link to the Past",
 		.native = NATIVE_ALTTP,
 		/* ALTTP-9: the title's logo the frame the sword has come down,
@@ -108,7 +108,7 @@ static const MapProfile profiles[] = {
 	 * its dark outlines (the title sets its layers on the hardware, so they
 	 * can't be switched off from the game's memory), on black */
 	{
-		.codes = { "B19ED489" }, /* USA */
+		.codes = { "B19ED489", "AB55C6FC" }, /* USA; a Traditional Chinese translation fix (Nokoh 20190816, untested) */
 		.title = "Super Mario World",
 		.logoOnly = true,
 		.logo = { .wait = 600, .minX = 22, .minY = 37, .maxX = 233, .maxY = 105, .rev = 3, .cutOut = true, .trimBlack = true },
@@ -118,7 +118,7 @@ static const MapProfile profiles[] = {
 	 * title's day and night pictures share); the steps here only say the
 	 * game has a logo to make (logo_request) */
 	{
-		.codes = { "D138F224", "CF98DDAA" }, /* USA 1.0; USA and Asia Rev 1 */
+		.codes = { "D138F224", "CF98DDAA", "72C457AA" }, /* USA 1.0; USA and Asia Rev 1; a Traditional Chinese translation (NOKOH v20260615, untested) */
 		.title = "Super Mario World 2: Yoshi's Island",
 		.logoOnly = true,
 		.logo = { .wait = 400, .pressStart = true, .wait2 = 200, .minX = 30, .minY = 15, .maxX = 216, .maxY = 75, .rev = 5 },
