@@ -11,7 +11,7 @@
 #include <string.h>
 
 bool yi_is(const char* gameCode) {
-	return gameCode && (!strcmp(gameCode, "D138F224") || !strcmp(gameCode, "CF98DDAA"));
+	return gameCode && (!strcmp(gameCode, "D138F224") || !strcmp(gameCode, "CF98DDAA") || !strcmp(gameCode, "72C457AA"));
 }
 
 bool yi_rev1(const char* gameCode) {

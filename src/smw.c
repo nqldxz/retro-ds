@@ -11,8 +11,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* the USA ROM: "Super Mario World (USA)", CRC32 of the ROM as played */
-#define SMW_CODE "B19ED489"
+/* USA "Super Mario World (USA)" B19ED489; a Traditional Chinese fix (Nokoh 20190816) AB55C6FC */
+static const char* const SMW_CODES[] = { "B19ED489", "AB55C6FC" };
 
 /* ---- where the game keeps it (SMWDisX's names) */
 #define L1_TILES 0x0CF7DF     /* OWL1TileData: 2 x $400 layer 1 tiles */
@@ -294,7 +294,11 @@ static uint32_t colour(uint16_t c) {
 }
 
 bool smw_is(const char* gameCode) {
-	return gameCode && !strcmp(gameCode, SMW_CODE);
+	if (!gameCode) return false;
+	for (size_t i = 0; i < sizeof(SMW_CODES) / sizeof(*SMW_CODES); ++i) {
+		if (!strcmp(gameCode, SMW_CODES[i])) return true;
+	}
+	return false;
 }
 
 /* ---- the levels */

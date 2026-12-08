@@ -11,7 +11,8 @@
 #include <string.h>
 #include <zlib.h>
 
-#define ROM_CRC 0x777AAC2Fu
+/* USA, 777AAC2F; a Simplified Chinese MSU-1 translation (Dark_Link+hlken) */
+static const uint32_t ROM_CRCs[] = { 0x777AAC2Fu, 0xC1D16A61u };
 
 /* work RAM (offsets in its 128 KB) */
 #define R_MODULE 0x0010
@@ -369,7 +370,14 @@ static void goal_tiles(Alttp* a) {
 }
 
 Alttp* alttp_new(uint8_t* rom, size_t size) {
-	if (!rom || size < 0x100000 || crc32_of(rom, size) != ROM_CRC) {
+	bool crcOk = false;
+	if (rom && size >= 0x100000) {
+		uint32_t crc = crc32_of(rom, size);
+		for (size_t i = 0; i < sizeof(ROM_CRCs) / sizeof(*ROM_CRCs); ++i) {
+			if (crc == ROM_CRCs[i]) { crcOk = true; break; }
+		}
+	}
+	if (!rom || size < 0x100000 || !crcOk) {
 		free(rom);
 		return NULL;
 	}
