@@ -592,6 +592,22 @@ void alt_tick(void) {
 	const uint8_t* v = emu_memory(&emu, EMU_MEM_VRAM, &vn);
 	const uint8_t* sr = emu_memory(&emu, EMU_MEM_SRAM, &sn);
 	if (!w || n < 0x20000) return;
+	/* TEMP DEBUG: dump the BG3 font tiles ($7000, 0x1000 words) from VRAM
+	 * and the HUD palette from WRAM $C500 once, to compare the Chinese
+	 * ROM's uploaded glyphs against the reference layout. Remove once
+	 * the label glyphs are checked. */
+	static bool altDumped = false;
+	if (!altDumped && v && vn >= 0x10000) {
+		char vp[1100], pp[1100];
+		snprintf(vp, sizeof vp, "%s/alt-debug-bg3.bin", cfg->stateDir);
+		snprintf(pp, sizeof pp, "%s/alt-debug-pal.bin", cfg->stateDir);
+		FILE* fv = fopen(vp, "wb");
+		if (fv) { fwrite(v + 0x7000 * 2, 1, 0x1000 * 2, fv); fclose(fv); }
+		FILE* fp = fopen(pp, "wb");
+		if (fp) { fwrite(w + 0xC500, 1, 0x100 * 2, fp); fclose(fp); }
+		fprintf(stderr, "alt debug: dumped BG3 font + palette to %s\n", cfg->stateDir);
+		altDumped = true;
+	}
 	int ch = alttp_update(alt, w, v && vn >= 0x10000 ? v : NULL, sr && sn >= 0x2000 ? sr : NULL);
 	if (ch & ALTTP_FILE) {
 		/* another of the game's files: its own seen record */
