@@ -605,7 +605,8 @@ void alt_tick(void) {
 		if (fv) { fwrite(v + 0x7000 * 2, 1, 0x1000 * 2, fv); fclose(fv); }
 		FILE* fp = fopen(pp, "wb");
 		if (fp) { fwrite(w + 0xC500, 1, 0x100 * 2, fp); fclose(fp); }
-		fprintf(stderr, "alt debug: dumped BG3 font + palette to %s\n", cfg->stateDir);
+		uint32_t dc = crc32(0, v + 0x7000 * 2, 0x1000 * 2);
+		fprintf(stderr, "alt debug: WRAM %zu, VRAM %zu, BG3 CRC %08X, dumped to %s\n", n, vn, dc, cfg->stateDir);
 		altDumped = true;
 	}
 	int ch = alttp_update(alt, w, v && vn >= 0x10000 ? v : NULL, sr && sn >= 0x2000 ? sr : NULL);
